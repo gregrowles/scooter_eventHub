@@ -1,0 +1,39 @@
+{
+  "name": "@eventplatform/monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Production-grade event platform SDK for TypeScript",
+  "license": "MIT",
+  "author": "Event Platform Contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eventplatform/sdk"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "scripts": {
+    "build": "pnpm --recursive run build",
+    "test": "pnpm --recursive run test",
+    "lint": "pnpm --recursive run lint",
+    "format": "prettier --write '**/*.{ts,tsx,js,json,md}'",
+    "type-check": "pnpm --recursive run type-check",
+    "clean": "pnpm --recursive run clean && rm -rf node_modules",
+    "docs": "pnpm --recursive --filter docs run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.55.0",
+    "prettier": "^3.1.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.0.4"
+  },
+  "pnpm": {
+    "overrides": {
+      "typescript": "^5.3.3"
+    }
+  }
+}

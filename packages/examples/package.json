@@ -1,0 +1,21 @@
+{
+  "name": "@eventplatform/examples",
+  "version": "0.1.0",
+  "description": "Example projects using Event Platform SDK",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@eventplatform/core": "workspace:*",
+    "@eventplatform/transport-http": "workspace:*",
+    "@eventplatform/transport-memory": "workspace:*",
+    "@eventplatform/plugins": "workspace:*",
+    "@eventplatform/testing": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}

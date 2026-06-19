@@ -1,0 +1,141 @@
+{
+  "name": "eventhub-sdk",
+  "version": "1.0.0",
+  "description": "Universal event delivery platform - HTTP, Kafka, MQTT, and custom transports with a single API",
+  "license": "MIT",
+  "author": "EventHub Contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/eventhub-sdk.git"
+  },
+  "homepage": "https://github.com/yourusername/eventhub-sdk",
+  "bugs": {
+    "url": "https://github.com/yourusername/eventhub-sdk/issues"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./transports/http": {
+      "types": "./dist/transports/http.d.ts",
+      "import": "./dist/transports/http.js"
+    },
+    "./transports/kafka": {
+      "types": "./dist/transports/kafka.d.ts",
+      "import": "./dist/transports/kafka.js"
+    },
+    "./transports/mqtt": {
+      "types": "./dist/transports/mqtt.d.ts",
+      "import": "./dist/transports/mqtt.js"
+    },
+    "./transports/memory": {
+      "types": "./dist/transports/memory.d.ts",
+      "import": "./dist/transports/memory.js"
+    },
+    "./plugins/logging": {
+      "types": "./dist/plugins/logging.d.ts",
+      "import": "./dist/plugins/logging.js"
+    },
+    "./plugins/metrics": {
+      "types": "./dist/plugins/metrics.d.ts",
+      "import": "./dist/plugins/metrics.js"
+    },
+    "./plugins/retry": {
+      "types": "./dist/plugins/retry.d.ts",
+      "import": "./dist/plugins/retry.js"
+    },
+    "./plugins/signature": {
+      "types": "./dist/plugins/signature.d.ts",
+      "import": "./dist/plugins/signature.js"
+    },
+    "./plugins/rateLimit": {
+      "types": "./dist/plugins/rateLimit.d.ts",
+      "import": "./dist/plugins/rateLimit.js"
+    },
+    "./server/express": {
+      "types": "./dist/server/express.d.ts",
+      "import": "./dist/server/express.js"
+    },
+    "./server/fastify": {
+      "types": "./dist/server/fastify.d.ts",
+      "import": "./dist/server/fastify.js"
+    },
+    "./server/node": {
+      "types": "./dist/server/node.d.ts",
+      "import": "./dist/server/node.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "import": "./dist/testing/index.js"
+    },
+    "./security": {
+      "types": "./dist/security/index.d.ts",
+      "import": "./dist/security/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "package.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "events",
+    "webhooks",
+    "kafka",
+    "mqtt",
+    "event-driven",
+    "message-queue",
+    "pub-sub",
+    "typescript",
+    "framework-agnostic"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "type-check": "tsc --noEmit",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src tests --ext .ts",
+    "lint:fix": "eslint src tests --ext .ts --fix",
+    "format": "prettier --write 'src/**/*.ts' 'tests/**/*.ts'",
+    "format:check": "prettier --check 'src/**/*.ts' 'tests/**/*.ts'",
+    "clean": "rm -rf dist coverage",
+    "prepublishOnly": "npm run type-check && npm run test:run && npm run build"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0"
+  },
+  "peerDependencies": {
+    "kafkajs": "^2.2.0 || optional",
+    "mqtt": "^5.0.0 || optional",
+    "express": "^4.18.0 || optional",
+    "fastify": "^4.25.0 || optional"
+  },
+  "peerDependenciesMeta": {
+    "kafkajs": {
+      "optional": true
+    },
+    "mqtt": {
+      "optional": true
+    },
+    "express": {
+      "optional": true
+    },
+    "fastify": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "name": "@eventplatform/plugins",
+  "version": "0.1.0",
+  "description": "Plugin implementations for Event Platform SDK (logging, metrics, retry, etc.)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./retry": {
+      "import": "./dist/plugins/retry.js",
+      "types": "./dist/plugins/retry.d.ts"
+    },
+    "./logging": {
+      "import": "./dist/plugins/logging.js",
+      "types": "./dist/plugins/logging.d.ts"
+    },
+    "./metrics": {
+      "import": "./dist/plugins/metrics.js",
+      "types": "./dist/plugins/metrics.d.ts"
+    },
+    "./signature": {
+      "import": "./dist/plugins/signature.js",
+      "types": "./dist/plugins/signature.d.ts"
+    },
+    "./rate-limit": {
+      "import": "./dist/plugins/rate-limit.js",
+      "types": "./dist/plugins/rate-limit.d.ts"
+    },
+    "./replay": {
+      "import": "./dist/plugins/replay.js",
+      "types": "./dist/plugins/replay.d.ts"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "test": "vitest",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eventplatform/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "pino": "^8.0.0"
+  },
+  "peerDependenciesOptional": true,
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "vitest": "^1.0.4",
+    "pino": "^8.16.0"
+  },
+  "keywords": ["events", "plugins", "retry", "logging", "metrics"],
+  "author": "Event Platform Contributors",
+  "license": "MIT"
+}

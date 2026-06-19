@@ -1,0 +1,32 @@
+{
+  "name": "@eventplatform/testing",
+  "version": "0.1.0",
+  "description": "Testing utilities for Event Platform SDK (mock server, fixtures, etc.)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "test": "vitest",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eventplatform/core": "workspace:*",
+    "@eventplatform/transport-memory": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "vitest": "^1.0.4"
+  },
+  "keywords": ["events", "testing", "mock"],
+  "author": "Event Platform Contributors",
+  "license": "MIT"
+}

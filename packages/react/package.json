@@ -1,0 +1,35 @@
+{
+  "name": "@eventplatform/react",
+  "version": "0.1.0",
+  "description": "React hooks for Event Platform SDK",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "test": "vitest",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eventplatform/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "vitest": "^1.0.4",
+    "react": "^18.2.0"
+  },
+  "keywords": ["events", "react", "hooks"],
+  "author": "Event Platform Contributors",
+  "license": "MIT"
+}
